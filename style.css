@@ -293,10 +293,52 @@ h1, h2, h3, .logo {
   .hero h1 {
     font-size: 2.4rem;
   }
-  .nav-links a:not(.btn-outline) {
-    display: none;
-  }
   .about-grid {
     grid-template-columns: 1fr;
+  }
+}
+/* تنسيق زر القائمة في الشاشات الكبيرة */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 1001;
+}
+
+/* تأثير الهيدر عند التمرير */
+header.scrolled {
+  background-color: rgba(15, 15, 15, 0.95);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+/* القائمة المنسدلة الاحترافية في الموبايل */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 65px;
+    right: 20px;
+    width: 180px;
+    background-color: #161616;
+    border: 1px solid rgba(212, 175, 55, 0.25); /* إطار ذهبي خفيف يناسب SanJos */
+    border-radius: 10px;
+    padding: 15px 0;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    display: flex !important;
   }
 }
